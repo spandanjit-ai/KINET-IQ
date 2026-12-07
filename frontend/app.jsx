@@ -178,21 +178,23 @@ const apiClient = {
 // 4. UI Components
 // ==========================================
 
-function Navbar({ activePage, setActivePage, wsConnected }) {
+function Navbar({ activePage, setActivePage, wsConnected, isDarkMode, setIsDarkMode }) {
   return (
     <header className="navbar">
       <div className="navbar-inner">
         <div className="nav-brand" style={{ cursor: 'pointer' }} onClick={() => setActivePage('landing')}>
           <div style={{
-            background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
-            color: '#fff',
+            background: isDarkMode 
+              ? 'linear-gradient(135deg, #00F5A0 0%, #00D9F5 100%)' 
+              : 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+            color: isDarkMode ? '#030712' : '#fff',
             width: 36,
             height: 36,
             borderRadius: 10,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 2px 10px rgba(37,99,235,0.3)',
+            boxShadow: isDarkMode ? '0 0 14px rgba(0,245,160,0.45)' : '0 2px 10px rgba(37,99,235,0.3)',
             fontSize: '1.2rem',
             fontWeight: 800
           }}>
@@ -204,6 +206,7 @@ function Navbar({ activePage, setActivePage, wsConnected }) {
 
         <nav className="nav-links">
           {[
+            { id: 'landing', label: 'Home' },
             { id: 'dashboard', label: 'Dashboard' },
             { id: 'exercises', label: 'Exercises' },
             { id: 'history', label: 'History' },
@@ -221,6 +224,15 @@ function Navbar({ activePage, setActivePage, wsConnected }) {
         </nav>
 
         <div className="nav-actions">
+          {/* Quick Theme Switcher */}
+          <button
+            className="theme-switch-btn"
+            onClick={() => setIsDarkMode(!isDarkMode)}
+            title={isDarkMode ? "Switch to Light Theme" : "Switch to PPT Cyber Dark Theme"}
+          >
+            <span>{isDarkMode ? '☀️ Light' : '🌙 PPT Dark'}</span>
+          </button>
+
           <div style={{
             display: 'flex',
             alignItems: 'center',
@@ -891,20 +903,83 @@ function WorkoutSummaryModal({ isOpen, onClose, summaryData, onSaveAndExit }) {
 // 7. Pages
 // ==========================================
 
-function LandingPage({ onStartWorkout, onSelectExercise }) {
+function LandingPage({ onStartWorkout, onSelectExercise, isDarkMode }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 50, padding: '20px 0 60px' }}>
-      <section style={{ textAlign: 'center', maxWidth: 840, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20 }}>
-        <div style={{ background: 'var(--primary-light)', color: 'var(--primary)', padding: '6px 16px', borderRadius: 'var(--radius-full)', fontSize: '0.88rem', fontWeight: 700 }}>
-          ✨ Second-Year CSE Innovative Design Project
-        </div>
-        <h1 style={{ fontSize: '3.4rem', lineHeight: 1.15, fontWeight: 800 }}>
-          Master Your Form with Real-Time <span style={{ color: 'var(--primary)' }}>AI Fitness Coaching</span>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 40, padding: '10px 0 60px' }}>
+      {/* Hero Section matching PPT Slide */}
+      <section style={{ textAlign: 'center', maxWidth: 960, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
+        <h1 className="hero-title">
+          <span className="hero-title-underline">KINET-IQ</span>
         </h1>
-        <p style={{ fontSize: '1.15rem', color: 'var(--text-secondary)', maxWidth: 680, lineHeight: 1.6 }}>
-          KINETIQ turns your laptop webcam into an intelligent biomechanical coach. Detect 33 body joints with glowing points and connecting lines, count valid reps with zero latency, and receive live audio coaching cues.
-        </p>
-        <div style={{ display: 'flex', gap: 16, marginTop: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
+
+        <div className="hero-subtitle">
+          AI-Assisted Exercise Form & Repetition Analysis Using Real-Time Computer Vision
+        </div>
+
+        <div className="hero-tagline">
+          Train. Analyze. Improve.
+        </div>
+
+        <div className="hero-meta">
+          Innovative Design Project (IDP) 2026–2027 | School of Computer Science and Engineering (SCOPE), Vellore Institute of Technology (VIT)
+        </div>
+
+        {/* PPT Team & Faculty Cards with Glowing Neon Borders */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gap: 24,
+          width: '100%',
+          maxWidth: 900,
+          marginTop: 18,
+          marginBottom: 16
+        }}>
+          {/* Project Team Card */}
+          <div className="ppt-card">
+            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: 16, color: isDarkMode ? '#ffffff' : 'var(--text-primary)' }}>
+              Project Team
+            </h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: '1.02rem', color: isDarkMode ? '#cbd5e1' : 'var(--text-secondary)', lineHeight: 1.6 }}>
+              <div>Rishav Singh (25BCE5224)</div>
+              <div>Spandanjit Mishra (25BCE5310)</div>
+              <div>Sai Subham Panda (25BCE5524)</div>
+            </div>
+          </div>
+
+          {/* Guides & HOD Card */}
+          <div className="ppt-card">
+            <div style={{ marginBottom: 14 }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, marginBottom: 6, color: isDarkMode ? '#ffffff' : 'var(--text-primary)' }}>
+                Panel Guide
+              </h3>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 3, fontSize: '1.02rem', color: isDarkMode ? '#cbd5e1' : 'var(--text-secondary)' }}>
+                <div>Dr. Jayanthi R</div>
+                <div>Dr.Sharmila Devi S</div>
+              </div>
+            </div>
+
+            <div style={{ marginBottom: 14 }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, marginBottom: 4, color: isDarkMode ? '#ffffff' : 'var(--text-primary)' }}>
+                Faculty Guide
+              </h3>
+              <div style={{ fontSize: '1.02rem', color: isDarkMode ? '#cbd5e1' : 'var(--text-secondary)' }}>
+                Dr. Kumar K
+              </div>
+            </div>
+
+            <div>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, marginBottom: 4, color: isDarkMode ? '#ffffff' : 'var(--text-primary)' }}>
+                Head of Department
+              </h3>
+              <div style={{ fontSize: '1.02rem', color: isDarkMode ? '#cbd5e1' : 'var(--text-secondary)' }}>
+                Dr. Prassanna J
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Action Buttons */}
+        <div style={{ display: 'flex', gap: 16, marginTop: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
           <button className="btn-primary" style={{ fontSize: '1.05rem', padding: '14px 32px' }} onClick={() => onStartWorkout('squat')}>
             ▶ Launch Squat Prototype
           </button>
@@ -914,7 +989,8 @@ function LandingPage({ onStartWorkout, onSelectExercise }) {
         </div>
       </section>
 
-      <section className="grid-3">
+      {/* Feature Highlights */}
+      <section className="grid-3" style={{ maxWidth: 1040, margin: '0 auto', width: '100%' }}>
         <div className="card">
           <h3>🎯 33-Joint Skeletal Points & Lines</h3>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', marginTop: 8 }}>
@@ -1447,12 +1523,15 @@ function SettingsPage({ isDarkMode, setIsDarkMode }) {
 
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <h3>Appearance Theme</h3>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
+          Choose between standard Light Mode and the PPT Slide Cyber Dark Mode with glowing neon accents.
+        </p>
         <div style={{ display: 'flex', gap: 12 }}>
-          <button className={!isDarkMode ? 'btn-primary' : 'btn-secondary'} style={{ flex: 1, padding: 10 }} onClick={() => setIsDarkMode(false)}>
+          <button className={!isDarkMode ? 'btn-primary' : 'btn-secondary'} style={{ flex: 1, padding: 12 }} onClick={() => setIsDarkMode(false)}>
             ☀ Light Mode
           </button>
-          <button className={isDarkMode ? 'btn-primary' : 'btn-secondary'} style={{ flex: 1, padding: 10 }} onClick={() => setIsDarkMode(true)}>
-            🌙 Dark Mode
+          <button className={isDarkMode ? 'btn-primary' : 'btn-secondary'} style={{ flex: 1, padding: 12 }} onClick={() => setIsDarkMode(true)}>
+            🌙 PPT Cyber Dark
           </button>
         </div>
       </div>
@@ -1470,10 +1549,20 @@ function SettingsPage({ isDarkMode, setIsDarkMode }) {
 function App() {
   const [activePage, setActivePage] = useState('landing');
   const [selectedExercise, setSelectedExercise] = useState('squat');
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    try {
+      const saved = localStorage.getItem('kinetiq_theme');
+      return saved !== null ? saved === 'dark' : true; // Default to dark mode matching PPT screenshot
+    } catch (e) {
+      return true;
+    }
+  });
   const [wsConnected, setWsConnected] = useState(false);
 
   useEffect(() => {
+    try {
+      localStorage.setItem('kinetiq_theme', isDarkMode ? 'dark' : 'light');
+    } catch (e) {}
     if (isDarkMode) document.documentElement.setAttribute('data-theme', 'dark');
     else document.documentElement.removeAttribute('data-theme');
   }, [isDarkMode]);
@@ -1489,9 +1578,21 @@ function App() {
 
   return (
     <div className="app-container">
-      <Navbar activePage={activePage} setActivePage={setActivePage} wsConnected={wsConnected} />
+      <Navbar 
+        activePage={activePage} 
+        setActivePage={setActivePage} 
+        wsConnected={wsConnected} 
+        isDarkMode={isDarkMode} 
+        setIsDarkMode={setIsDarkMode} 
+      />
       <main className="main-content">
-        {activePage === 'landing' && <LandingPage onStartWorkout={handleStartWorkout} onSelectExercise={() => setActivePage('exercises')} />}
+        {activePage === 'landing' && (
+          <LandingPage 
+            onStartWorkout={handleStartWorkout} 
+            onSelectExercise={() => setActivePage('exercises')} 
+            isDarkMode={isDarkMode} 
+          />
+        )}
         {activePage === 'dashboard' && <Dashboard onStartWorkout={handleStartWorkout} onNavigateHistory={() => setActivePage('history')} />}
         {activePage === 'exercises' && <ExerciseSelect onSelectExercise={handleStartWorkout} />}
         {activePage === 'workout' && <LiveWorkout selectedExercise={selectedExercise} onFinishAndNavigate={setActivePage} />}

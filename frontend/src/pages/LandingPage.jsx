@@ -1,40 +1,88 @@
 import React from 'react';
 import { Play, Sparkles, ShieldCheck, Volume2, Award, Zap, ArrowRight, Video, Target } from 'lucide-react';
 
-export default function LandingPage({ onStartWorkout, onSelectExercise }) {
+export default function LandingPage({ onStartWorkout, onSelectExercise, isDarkMode }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 60, padding: '20px 0 60px' }}>
-      {/* Hero Section */}
-      <section style={{ textAlign: 'center', maxWidth: 840, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20 }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 8,
-          background: 'var(--primary-light)',
-          color: 'var(--primary)',
-          padding: '6px 16px',
-          borderRadius: 'var(--radius-full)',
-          fontSize: '0.88rem',
-          fontWeight: 700
-        }}>
-          <Sparkles size={16} /> Second-Year CSE Innovative Design Project
-        </div>
-
-        <h1 style={{ fontSize: '3.4rem', lineHeight: 1.15, fontWeight: 800 }}>
-          Master Your Form with Real-Time <span style={{ color: 'var(--primary)' }}>AI Fitness Coaching</span>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 40, padding: '10px 0 60px' }}>
+      {/* Hero Section matching PPT Slide */}
+      <section style={{ textAlign: 'center', maxWidth: 960, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
+        <h1 className="hero-title">
+          <span className="hero-title-underline">KINET-IQ</span>
         </h1>
 
-        <p style={{ fontSize: '1.15rem', color: 'var(--text-secondary)', maxWidth: 680, lineHeight: 1.6 }}>
-          KINETIQ turns your ordinary laptop webcam into an intelligent biomechanical coach. Detect 33 body joints, track repetition cadence, receive live audio corrections, and track form improvement.
-        </p>
+        <div className="hero-subtitle">
+          AI-Assisted Exercise Form & Repetition Analysis Using Real-Time Computer Vision
+        </div>
 
-        <div style={{ display: 'flex', gap: 16, marginTop: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
+        <div className="hero-tagline">
+          Train. Analyze. Improve.
+        </div>
+
+        <div className="hero-meta">
+          Innovative Design Project (IDP) 2026–2027 | School of Computer Science and Engineering (SCOPE), Vellore Institute of Technology (VIT)
+        </div>
+
+        {/* PPT Team & Faculty Cards with Glowing Neon Borders */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gap: 24,
+          width: '100%',
+          maxWidth: 900,
+          marginTop: 18,
+          marginBottom: 16
+        }}>
+          {/* Project Team Card */}
+          <div className="ppt-card">
+            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: 16, color: isDarkMode ? '#ffffff' : 'var(--text-primary)' }}>
+              Project Team
+            </h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: '1.02rem', color: isDarkMode ? '#cbd5e1' : 'var(--text-secondary)', lineHeight: 1.6 }}>
+              <div>Rishav Singh (25BCE5224)</div>
+              <div>Spandanjit Mishra (25BCE5310)</div>
+              <div>Sai Subham Panda (25BCE5524)</div>
+            </div>
+          </div>
+
+          {/* Guides & HOD Card */}
+          <div className="ppt-card">
+            <div style={{ marginBottom: 14 }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, marginBottom: 6, color: isDarkMode ? '#ffffff' : 'var(--text-primary)' }}>
+                Panel Guide
+              </h3>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 3, fontSize: '1.02rem', color: isDarkMode ? '#cbd5e1' : 'var(--text-secondary)' }}>
+                <div>Dr. Jayanthi R</div>
+                <div>Dr.Sharmila Devi S</div>
+              </div>
+            </div>
+
+            <div style={{ marginBottom: 14 }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, marginBottom: 4, color: isDarkMode ? '#ffffff' : 'var(--text-primary)' }}>
+                Faculty Guide
+              </h3>
+              <div style={{ fontSize: '1.02rem', color: isDarkMode ? '#cbd5e1' : 'var(--text-secondary)' }}>
+                Dr. Kumar K
+              </div>
+            </div>
+
+            <div>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, marginBottom: 4, color: isDarkMode ? '#ffffff' : 'var(--text-primary)' }}>
+                Head of Department
+              </h3>
+              <div style={{ fontSize: '1.02rem', color: isDarkMode ? '#cbd5e1' : 'var(--text-secondary)' }}>
+                Dr. Prassanna J
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', gap: 16, marginTop: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
           <button
             className="btn-primary"
             style={{ fontSize: '1.05rem', padding: '14px 32px' }}
             onClick={() => onStartWorkout('squat')}
           >
-            <Play size={20} fill="#ffffff" /> Launch Squat Prototype
+            <Play size={20} fill="currentColor" /> Launch Squat Prototype
           </button>
           <button
             className="btn-secondary"

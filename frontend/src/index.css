@@ -39,22 +39,35 @@
 }
 
 [data-theme="dark"] {
-  --bg-main: #090d16;
-  --bg-card: #111827;
-  --bg-card-glass: rgba(17, 24, 39, 0.88);
-  --bg-subtle: #1f2937;
-  --border-color: #374151;
-  --border-glow: rgba(59, 130, 246, 0.3);
+  /* PPT Cyber Athletic Dark Aesthetic */
+  --bg-main: #030712;
+  --bg-card: rgba(8, 14, 28, 0.85);
+  --bg-card-glass: rgba(6, 11, 24, 0.88);
+  --bg-subtle: rgba(15, 23, 42, 0.85);
+  --border-color: rgba(0, 245, 160, 0.35);
+  --border-glow: rgba(0, 245, 160, 0.25);
+  --neon-border: #00F5A0;
 
-  --text-primary: #f8fafc;
+  --text-primary: #ffffff;
   --text-secondary: #cbd5e1;
-  --text-muted: #64748b;
+  --text-muted: #94a3b8;
 
-  --primary-light: #1e3a8a;
-  --success-light: #064e3b;
-  --warning-light: #78350f;
-  --danger-light: #7f1d1d;
-  --shadow-glow: 0 0 30px rgba(59, 130, 246, 0.25);
+  --primary: #00F5A0;
+  --primary-hover: #00D9F5;
+  --primary-light: rgba(0, 245, 160, 0.15);
+  --primary-glow: rgba(0, 245, 160, 0.4);
+
+  --success: #00F5A0;
+  --success-light: rgba(0, 245, 160, 0.15);
+  --warning: #f59e0b;
+  --warning-light: rgba(245, 158, 11, 0.15);
+  --danger: #ef4444;
+  --danger-light: rgba(239, 68, 68, 0.15);
+
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 30px rgba(0, 245, 160, 0.25);
 }
 
 * {
@@ -71,6 +84,11 @@ body {
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+[data-theme="dark"] body {
+  background: radial-gradient(ellipse 85% 55% at 50% 12%, #0e2254 0%, #030712 65%), #030712;
+  background-attachment: fixed;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -481,4 +499,191 @@ button {
 
 @media (max-width: 768px) {
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   PPT Slide Inspired Dark Mode Components & Cards
+   ========================================================= */
+
+.hero-tagline {
+  font-size: 3.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #10b981 0%, #059669 50%, #2563eb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 4px 0;
+  text-align: center;
+}
+
+[data-theme="dark"] .hero-tagline {
+  background: linear-gradient(90deg, #00FFA3 0%, #00F5A0 50%, #00e5ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 28px rgba(0, 245, 160, 0.45));
+}
+
+.hero-title {
+  color: var(--text-primary);
+  font-size: 3.2rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 0;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.hero-title-underline {
+  display: inline-block;
+  border-bottom: 4px solid #ffffff;
+  padding-bottom: 4px;
+  line-height: 1.1;
+}
+
+[data-theme="light"] .hero-title-underline {
+  border-bottom-color: #0f172a;
+}
+
+.hero-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  font-weight: 700;
+  max-width: 820px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+[data-theme="dark"] .hero-subtitle {
+  color: #ffffff;
+}
+
+.hero-meta {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  font-weight: 600;
+  max-width: 880px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+[data-theme="dark"] .hero-meta {
+  color: #f1f5f9;
+}
+
+.ppt-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: 26px;
+  padding: 26px 30px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s ease;
+  text-align: left;
+}
+
+[data-theme="dark"] .ppt-card {
+  background: rgba(4, 9, 24, 0.72);
+  border: 2.2px solid #00F5A0;
+  border-radius: 26px;
+  box-shadow: 0 0 24px rgba(0, 245, 160, 0.2), inset 0 0 16px rgba(0, 245, 160, 0.03);
+  backdrop-filter: blur(14px);
+}
+
+[data-theme="dark"] .ppt-card:hover {
+  box-shadow: 0 0 36px rgba(0, 245, 160, 0.35), inset 0 0 22px rgba(0, 245, 160, 0.06);
+  transform: translateY(-2px);
+}
+
+.theme-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 15px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.theme-switch-btn:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] .theme-switch-btn {
+  background: rgba(15, 23, 42, 0.85);
+  color: #00F5A0;
+  border-color: rgba(0, 245, 160, 0.4);
+  box-shadow: 0 0 14px rgba(0, 245, 160, 0.2);
+}
+
+[data-theme="dark"] .theme-switch-btn:hover {
+  border-color: #00F5A0;
+  box-shadow: 0 0 22px rgba(0, 245, 160, 0.4);
+}
+
+[data-theme="dark"] .btn-primary {
+  background: linear-gradient(135deg, #00F5A0 0%, #00D9F5 100%);
+  color: #030712;
+  font-weight: 700;
+  box-shadow: 0 2px 14px rgba(0, 245, 160, 0.35);
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  background: linear-gradient(135deg, #00D9F5 0%, #00F5A0 100%);
+  box-shadow: 0 4px 22px rgba(0, 245, 160, 0.55);
+  transform: translateY(-2px);
+}
+
+[data-theme="dark"] .btn-secondary {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(0, 245, 160, 0.4);
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+  background: rgba(0, 245, 160, 0.12);
+  border-color: #00F5A0;
+  color: #00F5A0;
+}
+
+[data-theme="dark"] .navbar {
+  background: rgba(3, 7, 18, 0.85);
+  border-bottom: 1px solid rgba(0, 245, 160, 0.2);
+  backdrop-filter: blur(12px);
+}
+
+[data-theme="dark"] .nav-brand {
+  color: #ffffff;
+}
+
+[data-theme="dark"] .brand-badge {
+  background: rgba(0, 245, 160, 0.15);
+  color: #00F5A0;
+  border: 1px solid rgba(0, 245, 160, 0.3);
+}
+
+[data-theme="dark"] .nav-item {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .nav-item:hover {
+  color: #00F5A0;
+  background: rgba(0, 245, 160, 0.1);
+}
+
+[data-theme="dark"] .nav-item.active {
+  color: #00F5A0;
+  background: rgba(0, 245, 160, 0.14);
+  border: 1px solid rgba(0, 245, 160, 0.3);
+}
+
+[data-theme="dark"] .stat-val-large {
+  color: #00F5A0;
+  text-shadow: 0 0 15px rgba(0, 245, 160, 0.25);
 }

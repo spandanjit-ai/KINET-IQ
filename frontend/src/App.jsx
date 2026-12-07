@@ -11,11 +11,21 @@ import SettingsPage from './pages/SettingsPage';
 export default function App() {
   const [activePage, setActivePage] = useState('landing');
   const [selectedExercise, setSelectedExercise] = useState('squat');
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    try {
+      const saved = localStorage.getItem('kinetiq_theme');
+      return saved !== null ? saved === 'dark' : true; // Default to PPT Cyber Dark
+    } catch (e) {
+      return true;
+    }
+  });
   const [wsConnected, setWsConnected] = useState(false);
 
-  // Sync theme
+  // Sync theme & localStorage
   useEffect(() => {
+    try {
+      localStorage.setItem('kinetiq_theme', isDarkMode ? 'dark' : 'light');
+    } catch (e) {}
     if (isDarkMode) {
       document.documentElement.setAttribute('data-theme', 'dark');
     } else {
@@ -51,6 +61,8 @@ export default function App() {
         activePage={activePage}
         setActivePage={setActivePage}
         wsConnected={wsConnected}
+        isDarkMode={isDarkMode}
+        setIsDarkMode={setIsDarkMode}
       />
 
       <main className="main-content">
@@ -58,6 +70,7 @@ export default function App() {
           <LandingPage
             onStartWorkout={handleStartWorkout}
             onSelectExercise={() => setActivePage('exercises')}
+            isDarkMode={isDarkMode}
           />
         )}
 

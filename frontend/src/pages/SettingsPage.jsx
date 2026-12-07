@@ -154,7 +154,7 @@ export default function SettingsPage({ isDarkMode, setIsDarkMode }) {
           <div>
             <h3 style={{ fontSize: '1.2rem' }}>Appearance Theme</h3>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-              Switch between clean light mode and immersive dark mode.
+              Choose between standard clean Light Mode and the PPT Slide Cyber Dark Mode with glowing neon accents.
             </p>
           </div>
         </div>
@@ -172,7 +172,7 @@ export default function SettingsPage({ isDarkMode, setIsDarkMode }) {
             onClick={() => setIsDarkMode(true)}
             style={{ flex: 1, padding: 12 }}
           >
-            <Moon size={18} /> Dark Mode
+            <Moon size={18} /> PPT Cyber Dark
           </button>
         </div>
       </div>

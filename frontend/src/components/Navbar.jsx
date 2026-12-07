@@ -1,8 +1,9 @@
 import React from 'react';
-import { Activity, Dumbbell, History, BarChart3, Settings, Play, Zap } from 'lucide-react';
+import { Activity, Dumbbell, History, BarChart3, Settings, Play, Zap, Sun, Moon } from 'lucide-react';
 
-export default function Navbar({ activePage, setActivePage, wsConnected }) {
+export default function Navbar({ activePage, setActivePage, wsConnected, isDarkMode, setIsDarkMode }) {
   const navItems = [
+    { id: 'landing', label: 'Home' },
     { id: 'dashboard', label: 'Dashboard', icon: Activity },
     { id: 'exercises', label: 'Exercises', icon: Dumbbell },
     { id: 'history', label: 'History', icon: History },
@@ -15,15 +16,19 @@ export default function Navbar({ activePage, setActivePage, wsConnected }) {
       <div className="navbar-inner">
         <div className="nav-brand" style={{ cursor: 'pointer' }} onClick={() => setActivePage('landing')}>
           <div style={{
-            background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
-            color: '#fff',
+            background: isDarkMode
+              ? 'linear-gradient(135deg, #00F5A0 0%, #00D9F5 100%)'
+              : 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
+            color: isDarkMode ? '#030712' : '#fff',
             width: 36,
             height: 36,
             borderRadius: 10,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 2px 10px rgba(37,99,235,0.3)'
+            boxShadow: isDarkMode ? '0 0 14px rgba(0,245,160,0.45)' : '0 2px 10px rgba(37,99,235,0.3)',
+            fontSize: '1.2rem',
+            fontWeight: 800
           }}>
             <Zap size={22} />
           </div>
@@ -41,7 +46,7 @@ export default function Navbar({ activePage, setActivePage, wsConnected }) {
                 onClick={() => setActivePage(item.id)}
                 className={`nav-item ${isActive ? 'active' : ''}`}
               >
-                <Icon size={18} />
+                {Icon && <Icon size={18} />}
                 <span>{item.label}</span>
               </button>
             );
@@ -49,6 +54,16 @@ export default function Navbar({ activePage, setActivePage, wsConnected }) {
         </nav>
 
         <div className="nav-actions">
+          {/* Quick Theme Switcher */}
+          <button
+            className="theme-switch-btn"
+            onClick={() => setIsDarkMode(!isDarkMode)}
+            title={isDarkMode ? "Switch to Light Mode" : "Switch to PPT Cyber Dark Mode"}
+          >
+            {isDarkMode ? <Sun size={15} /> : <Moon size={15} />}
+            <span>{isDarkMode ? 'Light' : 'PPT Dark'}</span>
+          </button>
+
           {/* Server / WebSocket status badge */}
           <div style={{
             display: 'flex',
@@ -75,7 +90,7 @@ export default function Navbar({ activePage, setActivePage, wsConnected }) {
             className="btn-primary"
             onClick={() => setActivePage('workout')}
           >
-            <Play size={16} fill="#ffffff" />
+            <Play size={16} fill="currentColor" />
             <span>Start Workout</span>
           </button>
         </div>
